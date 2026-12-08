@@ -1,0 +1,13 @@
+{
+  "name": "@fivemesh/fivemesh-logs-storage",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Optional local SQLite storage for the FiveMesh SDK.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "test": "node --test tests/storage.test.cjs"
+  }
+}
