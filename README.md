@@ -19,15 +19,14 @@ ensure fivemesh-logs-storage
 ensure fivemesh-sdk
 ```
 
-Set `logs.persistence.enabled` in the SDK's existing `config.json`. This offline example allows an isolated test with no FiveMesh network requests.
+The SDK always uses this resource in `local` and `hybrid` mode; there is no switch to turn it on. This offline example allows an isolated test with no FiveMesh network requests.
 
 ```json
 {
   "offline": true,
   "versionCheck": false,
   "logs": {
-    "mode": "local",
-    "persistence": { "enabled": true }
+    "mode": "local"
   }
 }
 ```
@@ -36,7 +35,7 @@ The SQLite database is created after the SDK handshake under the storage resourc
 
 ## SDK configuration
 
-All keys below belong under `logs.persistence`. Persistence defaults to disabled and is inactive in `cloud` and `disabled` mode.
+All keys below belong under `logs.persistence`. Storage is used in `local` and `hybrid` mode and is inactive in `cloud` and `disabled` mode.
 
 In `local` mode SQLite is the only history, so it keeps a full day by default. In `hybrid` mode it only covers the recent window and Cloud serves the rest. The store handles weeks of events, but long retention on a busy server costs disk and CPU, so raise `retentionMinutes` with care.
 
