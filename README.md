@@ -38,11 +38,13 @@ The SQLite database is created after the SDK handshake under the storage resourc
 
 All keys below belong under `logs.persistence`. Persistence defaults to disabled and is inactive in `cloud` and `disabled` mode.
 
+In `local` mode SQLite is the only history, so it keeps a full day by default. In `hybrid` mode it only covers the recent window and Cloud serves the rest. The store handles weeks of events, but long retention on a busy server costs disk and CPU, so raise `retentionMinutes` with care.
+
 | Key | Default | Allowed range |
 | --- | ---: | --- |
 | `maxEvents` | 100,000 | 100–100,000 |
 | `maxDiskBytes` | 268,435,456 | 8–512 MiB in bytes |
-| `retentionMinutes` | 120 | 1–10,080 |
+| `retentionMinutes` | 1,440 in `local`, `hybridRecentMinutes` (60) in `hybrid` | 1–10,080 |
 | `batchSize` | 100 | 1–100 |
 | `expirationBatchSize` | 250 | 100–250 |
 | `maxReaders` | 4 | 1–4 |
