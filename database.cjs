@@ -1,4 +1,14 @@
+// Node 22 marks node:sqlite as experimental and prints a stack trace on first
+// load, which FXServer shows as a red STDERR block. Hide only that warning.
+const emitWarning = process.emitWarning;
+process.emitWarning = function (warning, ...rest) {
+  const type = typeof rest[0] === "string" ? rest[0] : rest[0]?.type;
+  const message = typeof warning === "string" ? warning : warning?.message;
+  if (type === "ExperimentalWarning" && /^SQLite is an experimental feature/.test(message ?? "")) return;
+  return emitWarning.call(this, warning, ...rest);
+};
 const { DatabaseSync } = require("node:sqlite");
+process.emitWarning = emitWarning;
 const { randomUUID, createHash } = require("node:crypto");
 const { statSync } = require("node:fs");
 const { performance } = require("node:perf_hooks");

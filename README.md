@@ -86,6 +86,8 @@ The storage resource also exposes `inspectV1`, `configureV1`, `ingestV1`, `query
 - Retention removes rows in bounded batches by occurrence time. Readers hide expired rows even while physical cleanup is catching up. The disk target reserves one eighth for WAL, caps new main database page growth, checkpoints when the combined size reaches the target, and blocks writes if still over target. A transaction can temporarily overshoot the target in WAL. Deletes normally free reusable pages inside SQLite. Reducing the cap below the file's existing size can leave writes blocked until the operator prepares a smaller database outside the resource.
 - If the Worker or storage resource is unavailable, the SDK buffers within its event, byte and age limits. The queue is volatile. Cloud transport and memory keep operating while SQLite recovers or drops events. SDK status reports admission losses, aborted batches, uncertain outcomes and retries within the current SDK session.
 
+Node.js 22 marks `node:sqlite` as experimental and prints an `ExperimentalWarning` with a stack trace the first time it loads. The resource hides that one warning; every other warning still reaches the console. If an FXServer build still shows it, it is harmless.
+
 ## Logs plans and billing
 
 SQLite storage is local to your server. Events that stay in `local` mode, in Memory or in SQLite never reach FiveMesh and do not count toward your plan's Log Events allowance. In `hybrid` mode the SDK also sends every event to FiveMesh Cloud, where it counts toward the allowance and any overage like any other Cloud event.
