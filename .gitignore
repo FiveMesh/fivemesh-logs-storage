@@ -1,0 +1,7 @@
+data/
+tests/results*/
+node_modules/
+dist/
+*.zip
+# Internal validation reports, machine-specific tooling and the superseded SDK patch.
+local/
